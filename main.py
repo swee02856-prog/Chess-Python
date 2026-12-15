@@ -6,11 +6,9 @@ window = pygame.display.set_mode((640, 640))
 window.fill((255, 255, 255))
 pygame.display.set_caption("Chess")
 
-Green = pygame.surface.Surface((80, 80))
-Green.fill((92, 176, 109))
+Green = pygame.rect.Rect(0, 0, 80, 80)
 
-Biege = pygame.surface.Surface((80, 80))
-Biege.fill((238, 238, 210))
+Biege = pygame.rect.Rect(0, 0, 80, 80)
 
 PositionRect = pygame.rect.Rect(0, 0, 80, 80)
 
@@ -47,6 +45,9 @@ Piece_Positions = {
 "h4": (575, 335), "h3": (575, 415), "h2": (575, 495), "h1": (575, 575)
 }
 
+for name, (x, y) in Piece_Positions.items():
+    Rects.append(pygame.Rect(x - 15, y - 15, 80, 80))
+
 while True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -55,14 +56,18 @@ while True:
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             mouse_pos = pygame.mouse.get_pos()
-            
                 
-    for pos in Positions:
-        if (pos[0] + pos[1]) % 2 == 0:
-            window.blit(Biege, (pos[0] * 80, pos[1] * 80))
-        else:
-            window.blit(Green, (pos[0] * 80, pos[1] * 80))  
+    for name, (x, y) in Piece_Positions.items():
+        square_x = x - 15
+        square_y = y - 15
 
+        column = square_x // 80
+        row = square_y // 80
+
+        if (column + row) % 2 == 0:
+            pygame.draw.rect(window, (238, 238, 210), (square_x, square_y, 80, 80))
+        else:
+            pygame.draw.rect(window, (92, 176, 109), (square_x, square_y, 80, 80))
     window.blit(test_piece, Piece_Positions["a1"])
 
     pygame.display.update()
