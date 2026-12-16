@@ -1,4 +1,5 @@
 import pygame
+import sys
 
 class Game:
     def __init__(self):
@@ -18,31 +19,45 @@ class Game:
             ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"],
         ]
     def draw_board(self):
+        green = (92, 176, 109)
+        biege = (238, 238, 210)
+
+        self.rects =[]
+
         for row in range(8):
-            for column in range(8):
-                x = column * self.square_size
+            for col in range(8):
+
+                x = col * self.square_size
                 y = row * self.square_size
 
-                if (column + row) % 2 == 0:
-                    color = (238, 238, 210)
+                if (row + col) % 2 == 0:
+                    color = biege
                 else:
-                    color = (92, 176, 109)
+                    color = green
 
-                pygame.draw.rect(self.window, color, (x, y, self.square_size, self.square_size))
+                tileRect = pygame.Rect(x, y, 80, 80)
+
+                pygame.draw.rect(self.window, color, tileRect)
+
+                self.rects.append(tileRect)
+
+    def select_tile(self):
+        mouse_pos = pygame.mouse.get_pos()
+        for index, rect in enumerate(self.rects):
+            if rect.collidepoint(mouse_pos):
+                print(rect)
 
     def draw_pieces(self):
-        test_piece = pygame.surface.Surface(60, 60)
-        for row in range(8):
-            for column in range(8):
-                piece = self.board[row][column]
+        test_piece = pygame.surface.Surface((60, 60))
+        
     def event_handling(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                break
+                sys.exit()
 
             if event.type == pygame.MOUSEBUTTONDOWN:
-                mousepos = pygame.mouse.get_pos()
+                self.select_tile()
     def run(self):
         while True:
             self.event_handling()
