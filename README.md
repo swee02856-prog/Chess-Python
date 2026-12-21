@@ -15,6 +15,10 @@
 
 A very basic small chess game built with Python, Pygame and heavily using the ```python-chess``` library. You play as white against an AI opponent on black.
 
+# Why did I make it?
+
+I made it due to the rising number of popularity that chess is gaining this year, after all half my school is playing it instead of playing an actual video game.
+
 # Features
 
 - Click to move pieces by selecting on one, then click on where you want to go
