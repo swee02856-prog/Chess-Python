@@ -183,53 +183,6 @@ class Game:
         wK = pygame.image.load("chess_pieces/wK.png").convert_alpha()
         wK = pygame.transform.scale(wK, (80, 80))
 
-        # pawn
-        wP1currentRect = self.rects[self.current_wp1_index]
-        wP2currentRect = self.rects[self.current_wp2_index]
-        wP3currentRect = self.rects[self.current_wp3_index]
-        wP4currentRect = self.rects[self.current_wp4_index]
-        wP5currentRect = self.rects[self.current_wp5_index]
-        wP6currentRect = self.rects[self.current_wp6_index]
-        wP7currentRect = self.rects[self.current_wp7_index]
-        wP8currentRect = self.rects[self.current_wp8_index]
-
-        # rook
-        wR1currentRect = self.rects[self.current_wr1_index]
-        wR2currentRect = self.rects[self.current_wr2_index]
-
-        # knight
-        wN1currentRect = self.rects[self.current_wn1_index]
-        wN2currentRect = self.rects[self.current_wn2_index]
-
-        wB1currentRect = self.rects[self.current_wb1_index]
-        wB2currentRect = self.rects[self.current_wb2_index]
-
-        wQcurrentRect = self.rects[self.current_wq_index]
-        wKcurrentRect = self.rects[self.current_wk_index]
-
-        if "wP1" in self.board:
-            self.window.blit(wP1, wP1.get_rect(center=wP1currentRect.center))
-        
-        self.window.blit(wP2, wP2.get_rect(center=wP2currentRect.center))
-        self.window.blit(wP3, wP3.get_rect(center=wP3currentRect.center))
-        self.window.blit(wP4, wP4.get_rect(center=wP4currentRect.center))
-        self.window.blit(wP5, wP5.get_rect(center=wP5currentRect.center))
-        self.window.blit(wP6, wP6.get_rect(center=wP6currentRect.center))
-        self.window.blit(wP7, wP7.get_rect(center=wP7currentRect.center))
-        self.window.blit(wP8, wP8.get_rect(center=wP8currentRect.center))
-
-        self.window.blit(wR1, wR1.get_rect(center=wR1currentRect.center))
-        self.window.blit(wR2, wR2.get_rect(center=wR2currentRect.center))
-
-        self.window.blit(wN1, wN1.get_rect(center=wN1currentRect.center))
-        self.window.blit(wN2, wN2.get_rect(center=wN2currentRect.center))
-
-        self.window.blit(wB1, wB1.get_rect(center=wB1currentRect.center))
-        self.window.blit(wB2, wB2.get_rect(center=wB2currentRect.center))
-
-        self.window.blit(wQ, wQ.get_rect(center=wQcurrentRect.center))
-        self.window.blit(wK, wK.get_rect(center=wKcurrentRect.center))
-
         bP1 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
         bP1 = pygame.transform.scale(bP1, (80, 80))
 
