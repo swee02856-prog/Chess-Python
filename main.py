@@ -2,6 +2,14 @@ import pygame
 import chess
 from engine import ai_move
 import sys
+import os
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 class Game:
     def __init__(self):
@@ -11,6 +19,8 @@ class Game:
         self.square_size = 80
 
         self.chess_board = chess.Board()
+
+        self.font = pygame.font.SysFont("Arial", 64)
 
         self.board = {
             "bR1": chess.A8, 
@@ -361,9 +371,20 @@ class Game:
 
                             else:
                                 print("Illegal move")
+                        
 
                             self.selected_square = None
     def update_pos(self, move):
+        if move.promotion == chess.QUEEN:
+            for piece_name, position in self.board.items():
+                if position == move.from_square:
+                    if piece_name.startswith("bP"):
+                        new_name = "bQ"
+                    else:
+                        new_name = "wQ"
+                    del self.board[piece_name]
+                    self.board[new_name] = move.to_square
+                    return
         for piece_name, position in list(self.board.items()):
             if position == move.to_square:
                 del self.board[piece_name]
@@ -404,6 +425,9 @@ class Game:
 
                 elif piece_name == "wN1":
                     self.current_wn1_index = move.to_square
+
+                elif piece_name == "wN2":
+                    self.current_wn2_index = move.to_square
 
                 elif piece_name == "wB1":
                     self.current_wb1_index = move.to_square
@@ -468,7 +492,7 @@ class Game:
                 break
 
     def run(self):
-        print(self.chess_board)
+        gameover_text = self.font.render("Game Over!", True, (255, 0, 0))
         while True:
             # if not self.chess_board.is_game_over():
             #     if self.chess_board.turn == chess.WHITE:
@@ -480,10 +504,13 @@ class Game:
             #         move = ai_move(self.chess_board)
             #         self.chess_board.push(move)
             #         self.update_pos(move)
-            #     print(self.chess_board)       
+            #     print(self.chess_board)            
             self.event_handling()
             self.draw_board()
             self.draw_pieces()  
+            if self.chess_board.is_game_over():
+                text_rect = gameover_text.get_rect(center=(320, 320))
+                self.window.blit(gameover_text, text_rect)
             pygame.display.update()
 
 Game().run()
