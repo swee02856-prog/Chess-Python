@@ -1,6 +1,6 @@
 import pygame
 import chess
-from engine import chess_engine
+from engine import ai_move
 import sys
 
 class Game:
@@ -13,21 +13,39 @@ class Game:
         self.chess_board = chess.Board()
 
         self.board = {
-            "bR1": chess.square(0, 0), 
-            "bN1": chess.square(1, 0), 
-            "bB1": chess.square(2, 0), 
-            "bQ": chess.square(3, 0), 
-            "bK": chess.square(4, 0), 
-            "bB2": chess.square(5, 0), 
-            "bN2": chess.square(6, 0), 
-            "bR2": chess.square(7, 0),
-            "bP1": 8, "bP2": 9, "bP3": 10, "bP4": 11, "bP5": 12, "bP6": 13, "bP7": 14, "bP8": 15,
-            " ": 16, " ": 17, " ": 18, " ": 19, " ": 20, " ": 21, " ": 22, " ": 23,
-            " ": 24, " ": 25, " ": 26, " ": 27, " ": 28, " ": 29, " ": 30, " ": 31,
-            " ": 32, " ": 33, " ": 34, " ": 35, " ": 36, " ": 37, " ": 38, " ": 39,
-            " ": 40, " ": 41, " ": 42, " ": 43, " ": 44, " ": 45, " ": 46, " ": 47,
-            "wP1": 48, "wP2": 49, "wP3": 50, "wP4": 51, "wP5": 52, "wP6": 53, "wP7": 54, "wP8": 55,
-            "wR1": 56, "wN1": 57, "wB1": 58, "wQ": 59, "wK": 60, "wB2": 61, "wN2": 62, "wR2": 63,
+            "bR1": chess.A8, 
+            "bN1": chess.B8, 
+            "bB1": chess.C8, 
+            "bQ": chess.D8, 
+            "bK": chess.E8, 
+            "bB2": chess.F8, 
+            "bN2": chess.G8, 
+            "bR2": chess.H8,
+            "bP1": chess.A7, 
+            "bP2": chess.B7, 
+            "bP3": chess.C7, 
+            "bP4": chess.D7, 
+            "bP5": chess.E7, 
+            "bP6": chess.F7, 
+            "bP7": chess.G7, 
+            "bP8": chess.H7,
+
+            "wP1": chess.A2, 
+            "wP2": chess.B2, 
+            "wP3": chess.C2, 
+            "wP4": chess.D2, 
+            "wP5": chess.E2, 
+            "wP6": chess.F2, 
+            "wP7": chess.G2, 
+            "wP8": chess.H2,
+            "wR1": chess.A1, 
+            "wN1": chess.B1, 
+            "wB1": chess.C1, 
+            "wQ": chess.D1, 
+            "wK": chess.E1, 
+            "wB2": chess.F1, 
+            "wN2": chess.G1, 
+            "wR2": chess.H1,
         }
 
         # White pieces
@@ -90,13 +108,15 @@ class Game:
         # King
         self.current_bK_index = self.board["bK"]
 
+        self.selected_square = None
+
     def draw_board(self):
         green = (92, 176, 109)
         biege = (238, 238, 210)
 
         self.rects =[]
 
-        for row in range(8):
+        for row in range(7, -1, -1):
             for col in range(8):
 
                 x = col * self.square_size
@@ -187,7 +207,9 @@ class Game:
         wQcurrentRect = self.rects[self.current_wq_index]
         wKcurrentRect = self.rects[self.current_wk_index]
 
-        self.window.blit(wP1, wP1.get_rect(center=wP1currentRect.center))
+        if "wP1" in self.board:
+            self.window.blit(wP1, wP1.get_rect(center=wP1currentRect.center))
+        
         self.window.blit(wP2, wP2.get_rect(center=wP2currentRect.center))
         self.window.blit(wP3, wP3.get_rect(center=wP3currentRect.center))
         self.window.blit(wP4, wP4.get_rect(center=wP4currentRect.center))
@@ -256,57 +278,256 @@ class Game:
         bK = pygame.image.load("chess_pieces/bK.png").convert_alpha()
         bK = pygame.transform.scale(bK, (80, 80))
 
-        bP1currentRect = self.rects[self.current_bp1_index]
-        bP2currentRect = self.rects[self.current_bp2_index]
-        bP3currentRect = self.rects[self.current_bp3_index]
-        bP4currentRect = self.rects[self.current_bp4_index]
-        bP5currentRect = self.rects[self.current_bp5_index]
-        bP6currentRect = self.rects[self.current_bp6_index]
-        bP7currentRect = self.rects[self.current_bp7_index]
-        bP8currentRect = self.rects[self.current_bp8_index]
 
-        bR1currentRect = self.rects[self.current_br1_index]
-        bR2currentRect = self.rects[self.current_br2_index]
+        # WHITE
+        if "wP1" in self.board:
+            self.window.blit(wP1, self.rects[self.current_wp1_index])
 
-        bN1currentRect = self.rects[self.current_bn1_index]
-        bN2currentRect = self.rects[self.current_bn2_index]
+        if "wP2" in self.board:
+            self.window.blit(wP2, self.rects[self.current_wp2_index])
 
-        bB1currentRect = self.rects[self.current_bb1_index]
-        bB2currentRect = self.rects[self.current_bb2_index]
+        if "wP3" in self.board:
+            self.window.blit(wP3, self.rects[self.current_wp3_index])
 
-        bQcurrentRect = self.rects[self.current_bq_index]
-        bKcurrentRect = self.rects[self.current_bK_index]
+        if "wP4" in self.board:
+            self.window.blit(wP4, self.rects[self.current_wp4_index])
 
-        self.window.blit(bP1, bP1.get_rect(center=bP1currentRect.center))
-        self.window.blit(bP2, bP2.get_rect(center=bP2currentRect.center))
-        self.window.blit(bP3, bP3.get_rect(center=bP3currentRect.center))
-        self.window.blit(bP4, bP4.get_rect(center=bP4currentRect.center))
-        self.window.blit(bP5, bP5.get_rect(center=bP5currentRect.center))
-        self.window.blit(bP6, bP6.get_rect(center=bP6currentRect.center))
-        self.window.blit(bP7, bP7.get_rect(center=bP7currentRect.center))
-        self.window.blit(bP8, bP8.get_rect(center=bP8currentRect.center))
+        if "wP5" in self.board:
+            self.window.blit(wP5, self.rects[self.current_wp5_index])
 
-        self.window.blit(bR1, bR1.get_rect(center=bR1currentRect.center))
-        self.window.blit(bR2, bR2.get_rect(center=bR2currentRect.center))
+        if "wP6" in self.board:
+            self.window.blit(wP6, self.rects[self.current_wp6_index])
 
-        self.window.blit(bN1, bN1.get_rect(center=bN1currentRect.center))
-        self.window.blit(bN2, bN2.get_rect(center=bN2currentRect.center))
+        if "wP7" in self.board:
+            self.window.blit(wP7, self.rects[self.current_wp7_index])
 
-        self.window.blit(bB1, bB1.get_rect(center=bB1currentRect.center))
-        self.window.blit(bB2, bB2.get_rect(center=bB2currentRect.center))
+        if "wP8" in self.board:
+            self.window.blit(wP8, self.rects[self.current_wp8_index])
 
-        self.window.blit(bQ, bQ.get_rect(center=bQcurrentRect.center))
-        self.window.blit(bK, bK.get_rect(center=bKcurrentRect.center))
+        if "wR1" in self.board:
+            self.window.blit(wR1, self.rects[self.current_wr1_index])
+
+        if "wR2" in self.board:
+            self.window.blit(wR2, self.rects[self.current_wr2_index])
+
+        if "wN1" in self.board:
+            self.window.blit(wN1, self.rects[self.current_wn1_index])
+
+        if "wN2" in self.board:
+            self.window.blit(wN2, self.rects[self.current_wn2_index])
+
+        if "wB1" in self.board:
+            self.window.blit(wB1, self.rects[self.current_wb1_index])
+
+        if "wB2" in self.board:
+            self.window.blit(wB2, self.rects[self.current_wb2_index])
+
+        if "wQ" in self.board:
+            self.window.blit(wQ, self.rects[self.current_wq_index])
+
+        if "wK" in self.board:
+            self.window.blit(wK, self.rects[self.current_wk_index])
+
+        # BLACK
+
+        if "bP1" in self.board:
+            self.window.blit(bP1, self.rects[self.current_bp1_index])
+
+        if "bP2" in self.board:
+            self.window.blit(bP2, self.rects[self.current_bp2_index])
+
+        if "bP3" in self.board:
+            self.window.blit(bP3, self.rects[self.current_bp3_index])
+
+        if "bP4" in self.board:
+            self.window.blit(bP4, self.rects[self.current_bp4_index])
+
+        if "bP5" in self.board:
+            self.window.blit(bP5, self.rects[self.current_bp5_index])
+
+        if "bP6" in self.board:
+            self.window.blit(bP6, self.rects[self.current_bp6_index])
+
+        if "bP7" in self.board:
+            self.window.blit(bP7, self.rects[self.current_bp7_index])
+
+        if "bP8" in self.board:
+            self.window.blit(bP8, self.rects[self.current_bp8_index])
+
+        if "bR1" in self.board:
+            self.window.blit(bR1, self.rects[self.current_br1_index])
+
+        if "bR2" in self.board:
+            self.window.blit(bR2, self.rects[self.current_br2_index])
+
+        if "bN1" in self.board:
+            self.window.blit(bN1, self.rects[self.current_bn1_index])
+
+        if "bN2" in self.board:
+            self.window.blit(bN2, self.rects[self.current_bn2_index])
+
+        if "bB1" in self.board:
+            self.window.blit(bB1, self.rects[self.current_bb1_index])
+
+        if "bB2" in self.board:
+            self.window.blit(bB2, self.rects[self.current_bb2_index])
+
+        if "bQ" in self.board:
+            self.window.blit(bQ, self.rects[self.current_bq_index])
+
+        if "bK" in self.board:
+            self.window.blit(bK, self.rects[self.current_bK_index])
        
     def event_handling(self):
         for event in pygame.event.get():
+            mousepos = pygame.mouse.get_pos()
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                for square, rect in enumerate(self.rects):
+                    if rect.collidepoint(event.pos):
+                        if self.selected_square == None:
+                            piece = self.chess_board.piece_at(square)
+                            if piece != None and piece.color == chess.WHITE:
+                                self.selected_square = square
+                                print(f"Selected: {chess.square_name(square)}")
+                        else:
+                            move = chess.Move(self.selected_square, square)
+
+                            if move in self.chess_board.legal_moves:
+                                self.chess_board.push(move)
+                                self.update_pos(move)
+
+                                if self.chess_board.is_game_over() != True:
+                                    ai = ai_move(self.chess_board)
+
+                                    self.chess_board.push(ai)
+                                    self.update_pos(ai)
+                                print(self.chess_board)
+
+                            else:
+                                print("Illegal move")
+
+                            self.selected_square = None
+    def update_pos(self, move):
+        for piece_name, position in list(self.board.items()):
+            if position == move.to_square:
+                del self.board[piece_name]
+                break
+        for piece_name, position in self.board.items():
+            if position == move.from_square:
+                self.board[piece_name] = move.to_square
+
+                if piece_name == "wP1":
+                    self.current_wp1_index = move.to_square
+
+                elif piece_name == "wP2":
+                    self.current_wp2_index = move.to_square
+
+                elif piece_name == "wP3":
+                    self.current_wp3_index = move.to_square
+
+                elif piece_name == "wP4":
+                    self.current_wp4_index = move.to_square
+
+                elif piece_name == "wP5":
+                    self.current_wp5_index = move.to_square
+
+                elif piece_name == "wP6":
+                    self.current_wp6_index = move.to_square
+
+                elif piece_name == "wP7":
+                    self.current_wp7_index = move.to_square
+
+                elif piece_name == "wP8":
+                    self.current_wp8_index = move.to_square
+
+                elif piece_name == "wR1":
+                    self.current_wr1_index = move.to_square
+
+                elif piece_name == "wR2":
+                    self.current_wr2_index = move.to_square
+
+                elif piece_name == "wN1":
+                    self.current_wn1_index = move.to_square
+
+                elif piece_name == "wB1":
+                    self.current_wb1_index = move.to_square
+
+                elif piece_name == "wB2":
+                    self.current_wb2_index = move.to_square
+
+                elif piece_name == "wQ":
+                    self.current_wq_index = move.to_square
+
+                elif piece_name == "wK":
+                    self.current_wk_index = move.to_square
+
+                if piece_name == "bP1":
+                    self.current_bp1_index = move.to_square
+                
+                elif piece_name == "bP2":
+                    self.current_bp2_index = move.to_square
+                
+                elif piece_name == "bP3":
+                    self.current_bp3_index = move.to_square
+                
+                elif piece_name == "bP4":
+                    self.current_bp4_index = move.to_square
+                
+                elif piece_name == "bP5":
+                    self.current_bp5_index = move.to_square
+                
+                elif piece_name == "bP6":
+                    self.current_bp6_index = move.to_square
+                
+                elif piece_name == "bP7":
+                    self.current_bp7_index = move.to_square
+                
+                elif piece_name == "bP8":
+                    self.current_bp8_index = move.to_square
+
+                elif piece_name == "bR1":
+                    self.current_br1_index = move.to_square
+
+                elif piece_name == "bR2":
+                    self.current_br2_index = move.to_square
+
+                elif piece_name == "bN1":
+                    self.current_bn1_index = move.to_square
+
+                elif piece_name == "bN2":
+                    self.current_bn2_index = move.to_square
+
+                elif piece_name == "bB1":
+                    self.current_bb1_index = move.to_square
+
+                elif piece_name == "bB2":
+                    self.current_bb2_index = move.to_square
+
+                elif piece_name == "bQ":
+                    self.current_bq_index = move.to_square
+
+                elif piece_name == "bK":
+                    self.current_bK_index = move.to_square
+
+                break
 
     def run(self):
-        move = chess_engine(self.chess_board)
+        print(self.chess_board)
         while True:
+            # if not self.chess_board.is_game_over():
+            #     if self.chess_board.turn == chess.WHITE:
+            #         move = input("Your move: ")
+            #         move = self.chess_board.parse_san(move)
+            #         self.chess_board.push(move)
+            #         self.update_pos(move)
+            #     else:
+            #         move = ai_move(self.chess_board)
+            #         self.chess_board.push(move)
+            #         self.update_pos(move)
+            #     print(self.chess_board)       
             self.event_handling()
             self.draw_board()
             self.draw_pieces()  
