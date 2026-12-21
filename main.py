@@ -145,100 +145,100 @@ class Game:
 
     def draw_pieces(self):
 
-        wP1 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP1 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP1 = pygame.transform.scale(wP1, (80, 80))
 
-        wP2 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP2 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP2 = pygame.transform.scale(wP2, (80, 80))
 
-        wP3 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP3 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP3 = pygame.transform.scale(wP3, (80, 80))
 
-        wP4 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP4 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP4 = pygame.transform.scale(wP4, (80, 80))
 
-        wP5 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP5 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP5 = pygame.transform.scale(wP5, (80, 80))
 
-        wP6 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP6 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP6 = pygame.transform.scale(wP6, (80, 80))
 
-        wP7 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP7 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP7 = pygame.transform.scale(wP7, (80, 80))
 
-        wP8 = pygame.image.load("chess_pieces/wP.png").convert_alpha()
+        wP8 = pygame.image.load(resource_path("chess_pieces/wP.png")).convert_alpha()
         wP8 = pygame.transform.scale(wP8, (80, 80))
 
-        wR1 = pygame.image.load("chess_pieces/wR.png").convert_alpha()
+        wR1 = pygame.image.load(resource_path("chess_pieces/wR.png")).convert_alpha()
         wR1 = pygame.transform.scale(wR1, (80, 80))
         
-        wR2 = pygame.image.load("chess_pieces/wR.png").convert_alpha()
+        wR2 = pygame.image.load(resource_path("chess_pieces/wR.png")).convert_alpha()
         wR2 = pygame.transform.scale(wR2, (80, 80))
 
-        wN1 = pygame.image.load("chess_pieces/wN.png").convert_alpha()
+        wN1 = pygame.image.load(resource_path("chess_pieces/wN.png")).convert_alpha()
         wN1 = pygame.transform.scale(wN1, (80, 80))
 
-        wN2 = pygame.image.load("chess_pieces/wN.png").convert_alpha()
+        wN2 = pygame.image.load(resource_path("chess_pieces/wN.png")).convert_alpha()
         wN2 = pygame.transform.scale(wN2, (80, 80))
 
-        wB1 = pygame.image.load("chess_pieces/wB.png").convert_alpha()
+        wB1 = pygame.image.load(resource_path("chess_pieces/wB.png")).convert_alpha()
         wB1 = pygame.transform.scale(wB1, (80, 80))
 
-        wB2 = pygame.image.load("chess_pieces/wB.png").convert_alpha()
+        wB2 = pygame.image.load(resource_path("chess_pieces/wB.png")).convert_alpha()
         wB2 = pygame.transform.scale(wB2, (80, 80))
 
-        wQ = pygame.image.load("chess_pieces/wQ.png").convert_alpha()
+        wQ = pygame.image.load(resource_path("chess_pieces/wQ.png")).convert_alpha()
         wQ = pygame.transform.scale(wQ, (80, 80))
 
-        wK = pygame.image.load("chess_pieces/wK.png").convert_alpha()
+        wK = pygame.image.load(resource_path("chess_pieces/wK.png")).convert_alpha()
         wK = pygame.transform.scale(wK, (80, 80))
 
-        bP1 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP1 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP1 = pygame.transform.scale(bP1, (80, 80))
 
-        bP2 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP2 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP2 = pygame.transform.scale(bP2, (80, 80))
 
-        bP3 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP3 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP3 = pygame.transform.scale(bP3, (80, 80))
 
-        bP4 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP4 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP4 = pygame.transform.scale(bP4, (80, 80))
 
-        bP5 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP5 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP5 = pygame.transform.scale(bP5, (80, 80))
 
-        bP6 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP6 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP6 = pygame.transform.scale(bP6, (80, 80))
 
-        bP7 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP7 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP7 = pygame.transform.scale(bP7, (80, 80))
 
-        bP8 = pygame.image.load("chess_pieces/bP.png").convert_alpha()
+        bP8 = pygame.image.load(resource_path("chess_pieces/bP.png")).convert_alpha()
         bP8 = pygame.transform.scale(bP8, (80, 80))
 
-        bR1 = pygame.image.load("chess_pieces/bR.png").convert_alpha()
+        bR1 = pygame.image.load(resource_path("chess_pieces/bR.png")).convert_alpha()
         bR1 = pygame.transform.scale(bR1, (80, 80))
 
-        bR2 = pygame.image.load("chess_pieces/bR.png").convert_alpha()
+        bR2 = pygame.image.load(resource_path("chess_pieces/bR.png")).convert_alpha()
         bR2 = pygame.transform.scale(bR2, (80, 80))
 
-        bN1 = pygame.image.load("chess_pieces/bN.png").convert_alpha()
+        bN1 = pygame.image.load(resource_path("chess_pieces/bN.png")).convert_alpha()
         bN1 = pygame.transform.scale(bN1, (80, 80))
 
-        bN2 = pygame.image.load("chess_pieces/bN.png").convert_alpha()
+        bN2 = pygame.image.load(resource_path("chess_pieces/bN.png")).convert_alpha()
         bN2 = pygame.transform.scale(bN2, (80, 80))
 
-        bB1 = pygame.image.load("chess_pieces/bB.png").convert_alpha()
+        bB1 = pygame.image.load(resource_path("chess_pieces/bB.png")).convert_alpha()
         bB1 = pygame.transform.scale(bB1, (80, 80))
 
-        bB2 = pygame.image.load("chess_pieces/bB.png").convert_alpha()
+        bB2 = pygame.image.load(resource_path("chess_pieces/bB.png")).convert_alpha()
         bB2 = pygame.transform.scale(bB2, (80, 80))
 
-        bQ = pygame.image.load("chess_pieces/bQ.png").convert_alpha()
+        bQ = pygame.image.load(resource_path("chess_pieces/bQ.png")).convert_alpha()
         bQ = pygame.transform.scale(bQ, (80, 80))
 
-        bK = pygame.image.load("chess_pieces/bK.png").convert_alpha()
+        bK = pygame.image.load(resource_path("chess_pieces/bK.png")).convert_alpha()
         bK = pygame.transform.scale(bK, (80, 80))
 
 
